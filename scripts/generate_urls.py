@@ -60,7 +60,7 @@ def generate_urls(subdomains_data: Dict, ip_ports: Dict[str, List[str]]) -> Dict
         ip = ip_info.get('ip')
         subdomains = ip_info.get('subdomains', [])
         
-        if not ip or not subdomains:
+        if not ip:
             continue
         
         # Получаем порты для этого IP
@@ -72,6 +72,7 @@ def generate_urls(subdomains_data: Dict, ip_ports: Dict[str, List[str]]) -> Dict
         
         urls = []
         
+        # Генерируем URL с доменными именами
         for subdomain in subdomains:
             for port in ports:
                 # Определяем протокол
@@ -89,6 +90,24 @@ def generate_urls(subdomains_data: Dict, ip_ports: Dict[str, List[str]]) -> Dict
                     url = f"{protocol}://{subdomain}:{port}"
                 
                 urls.append(url)
+        
+        # Генерируем URL с IP-адресом
+        for port in ports:
+            # Определяем протокол
+            if port in ['443', '8443']:
+                protocol = 'https'
+            else:
+                protocol = 'http'
+            
+            # Генерируем URL с IP
+            if (protocol == 'http' and port == '80') or (protocol == 'https' and port == '443'):
+                # Стандартные порты - не указываем в URL
+                url = f"{protocol}://{ip}"
+            else:
+                # Нестандартные порты - указываем
+                url = f"{protocol}://{ip}:{port}"
+            
+            urls.append(url)
         
         if urls:
             ip_urls[ip] = urls
