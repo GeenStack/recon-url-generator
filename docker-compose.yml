@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  url-generator:
+    build: .
+    container_name: recon-url-generator
+    volumes:
+      - ./input:/app/input
+      - ./output:/app/output
+      - ./logs:/app/logs
+    environment:
+      - SUBDOMAINS_FILE=/app/input/subdomains.json
+      - PORTS_FILE=/app/input/ports.json
+      - OUTPUT_FILE=/app/output/urls.json
